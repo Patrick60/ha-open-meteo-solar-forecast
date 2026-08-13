@@ -24,3 +24,4 @@ CONF_MAX_FORECAST_AGE_MINUTES = "max_forecast_age_minutes"
 
 ATTR_WATTS = "watts"
 ATTR_WH_PERIOD = "wh_period"
+ATTR_WH_PERIOD_15M = "wh_period_15m"

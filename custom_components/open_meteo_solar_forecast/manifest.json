@@ -7,6 +7,6 @@
   "integration_type": "service",
   "iot_class": "cloud_polling",
   "issue_tracker": "https://github.com/rany2/ha-open-meteo-solar-forecast/issues",
-  "requirements": ["open_meteo_solar_forecast==0.1.29"],
-  "version": "0.1.29"
+  "requirements": ["open_meteo_solar_forecast@git+https://github.com/Patrick60/open-meteo-solar-forecast.git@0ba9d501f83d556d729f8c0bcb0d0d64d0aa7cca"],
+  "version": "0.1.30-dev.1"
 }

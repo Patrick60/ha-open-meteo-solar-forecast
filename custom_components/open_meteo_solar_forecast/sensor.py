@@ -28,7 +28,8 @@ from homeassistant.util import slugify
 
 from open_meteo_solar_forecast.models import Estimate
 
-from .const import ATTR_WATTS, ATTR_WH_PERIOD, DOMAIN
+from .attributes import serialize_periods_for_date
+from .const import ATTR_WATTS, ATTR_WH_PERIOD, ATTR_WH_PERIOD_15M, DOMAIN
 from .coordinator import OpenMeteoSolarForecastDataUpdateCoordinator
 
 
@@ -341,6 +342,9 @@ class OpenMeteoSolarForecastSensorEntity(
                     for wh_datetime, wh_value in self.coordinator.data.wh_period.items()
                     if wh_datetime.date() == target_date
                 },
+                ATTR_WH_PERIOD_15M: serialize_periods_for_date(
+                    getattr(self.coordinator.data, "wh_period_15m", {}), target_date
+                ),
             }
 
         return None

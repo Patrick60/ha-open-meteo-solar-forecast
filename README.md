@@ -24,6 +24,14 @@ This custom component integrates the [open-meteo-solar-forecast](https://github.
 
 To use this integration in your installation, head to "Settings" in the Home Assistant UI, then "Integrations". Click on the plus button and search for "Open-Meteo Solar Forecast" and follow the instructions.
 
+### Forecast attributes
+
+Forecast energy sensors expose `wh_period_15m`, a mapping of timezone-aware
+interval-start timestamps to exact modeled energy in Wh for each 15-minute
+interval. It is derived from interval-average modeled power after array
+combination and inverter clipping. The existing `watts` attribute remains
+instantaneous modeled power and must not be treated as interval energy.
+
 ### Multiple PV Arrays
 
 The integration supports multiple PV arrays. For array-capable fields, you can enter either:
